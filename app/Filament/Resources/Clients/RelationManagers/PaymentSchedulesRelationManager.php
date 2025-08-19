@@ -15,6 +15,9 @@ class PaymentSchedulesRelationManager extends RelationManager
 
     protected static ?string $recordTitleAttribute = 'due_date';
 
+    protected static ?string $title = 'Échéanciers de Paiement';
+
+
     public function table(Table $table): Table
     {
         return $table

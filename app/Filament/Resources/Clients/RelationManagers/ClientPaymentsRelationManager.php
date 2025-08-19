@@ -13,6 +13,9 @@ class ClientPaymentsRelationManager extends RelationManager
 
     protected static ?string $recordTitleAttribute = 'amount';
 
+    protected static ?string $title = 'Paiements';
+
+
     public function table(Table $table): Table
     {
         return $table
