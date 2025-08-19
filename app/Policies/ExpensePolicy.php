@@ -105,4 +105,9 @@ class ExpensePolicy
     {
         return $user->can('reorder_expenses::expense');
     }
+
+    public function approve(User $user, Expense $expense)
+    {
+        return $user->hasRole('Promoteur') || $user->hasRole('Admin');
+    }
 }

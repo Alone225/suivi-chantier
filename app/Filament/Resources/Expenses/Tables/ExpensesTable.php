@@ -10,6 +10,10 @@ use Filament\Tables\Columns\BadgeColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Actions\Action;
+use Filament\Notifications\Notification;
+use App\Enums\ExpenseStatus;
+use App\Models\Expense;
 
 class ExpensesTable
 {
@@ -41,6 +45,15 @@ class ExpensesTable
                     ->label('Date')
                     ->date('d/m/Y')
                     ->sortable(),
+                TextColumn::make('status')
+                    ->badge()
+                    ->color(fn(ExpenseStatus $state) => match ($state) {
+                        ExpenseStatus::Brouillon  => 'gray',
+                        ExpenseStatus::EnAttente  => 'warning',
+                        ExpenseStatus::Approuve   => 'success',
+                        ExpenseStatus::Rejete     => 'danger',
+                    })
+                    ->formatStateUsing(fn(ExpenseStatus $state) => $state->label()),
                 TextColumn::make('created_at')
                     ->label('Créé le')
                     ->dateTime('d/m/Y H:i')
@@ -63,6 +76,24 @@ class ExpensesTable
                     ])
             ])
             ->recordActions([
+
+                Action::make('approve')
+                    ->label('Approuver')
+                    ->action(function (Expense $record) {
+                        $record->update(['status' => ExpenseStatus::Approuve]);
+                        Notification::make()->title('Dépense approuvée')->success()->send();
+                    })
+                    ->color('success')
+                    ->icon('heroicon-o-check')
+                    ->visible(fn(Expense $record) => $record->status === ExpenseStatus::EnAttente),
+
+                Action::make('reject')
+                    ->label('Rejeter')
+                    ->action(fn(Expense $record) => $record->update(['status' => ExpenseStatus::Rejete]))
+                    ->color('danger')
+                    ->icon('heroicon-o-x-mark')
+                    ->visible(fn(Expense $record) => $record->status === ExpenseStatus::EnAttente),
+
                 ViewAction::make(),
                 EditAction::make(),
             ])

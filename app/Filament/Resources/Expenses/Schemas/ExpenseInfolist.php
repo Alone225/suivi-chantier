@@ -7,6 +7,7 @@ use Filament\Infolists\Components\ColorEntry;
 use Filament\Schemas\Schema;
 use Filament\Schemas\Components\Grid;
 use Illuminate\Support\Facades\Storage;
+use App\Enums\ExpenseStatus;
 
 class ExpenseInfolist
 {
@@ -39,7 +40,9 @@ class ExpenseInfolist
                         TextEntry::make('date')
                             ->label('Date')
                             ->date('d/m/Y'),
-
+                        TextEntry::make('status')
+                            ->badge()
+                            ->formatStateUsing(fn(ExpenseStatus $state) => $state->label()),
                         TextEntry::make('invoice_file')
                             ->label('Facture')
                             ->url(fn($record) => $record->invoice_file ? Storage::url($record->invoice_file) : null)

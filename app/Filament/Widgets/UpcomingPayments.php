@@ -9,6 +9,7 @@ use Filament\Widgets\TableWidget as BaseWidget;
 
 class UpcomingPayments extends BaseWidget
 {
+    protected static ?string $heading = 'Répartition des dépenses';
     protected static ?int $sort = 4;
     protected int | string | array $columnSpan = 'full';
 
@@ -36,7 +37,7 @@ class UpcomingPayments extends BaseWidget
                     ->sortable(),
                 Tables\Columns\TextColumn::make('amount')
                     ->label('Montant')
-                    ->money('eur')
+                    ->money('XOF')
                     ->sortable(),
                 Tables\Columns\BadgeColumn::make('status')
                     ->label('Statut')
