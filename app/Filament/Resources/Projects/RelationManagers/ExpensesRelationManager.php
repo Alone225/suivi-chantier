@@ -49,9 +49,8 @@ class ExpensesRelationManager extends RelationManager
             ]);
     }
     
-    public function canView(Model $ownerRecord): bool
+    public function isReadOnly(): bool
     {
-        return false;
+        return true;
     }
-    
 }

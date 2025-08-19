@@ -6,6 +6,9 @@ use App\Filament\Resources\Projects\ProjectResource;
 use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
 use App\Filament\Resources\Projects\Widgets\BudgetBurnChart;
+use App\Filament\Resources\Projects\RelationManagers\TasksRelationManager;
+use App\Filament\Resources\Projects\RelationManagers\ExpensesRelationManager;
+use App\Filament\Resources\Projects\RelationManagers\PaymentSchedulesRelationManager;
 
 class ViewProject extends ViewRecord
 {

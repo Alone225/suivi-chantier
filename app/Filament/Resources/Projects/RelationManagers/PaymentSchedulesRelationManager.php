@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Projects\RelationManagers;
 
-use Filament\Forms;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -49,5 +48,8 @@ class PaymentSchedulesRelationManager extends RelationManager
     {
         return false;
     }
-    
+    public function isReadOnly(): bool
+    {
+        return true;
+    }
 }

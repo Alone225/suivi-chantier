@@ -12,9 +12,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('expenses', function (Blueprint $table) {
-            $table->enum('status', ['draft', 'pending', 'approved', 'rejected'])->default('draft');
-            $table->foreignId('approved_by')->nullable()->constrained('users')->nullOnDelete();
-            $table->timestamp('approved_at')->nullable();
+            if (!Schema::hasColumn('expenses', 'status')) {
+                $table->enum('status', ['draft', 'pending', 'approved', 'rejected'])->default('draft');
+            }
+            if (!Schema::hasColumn('expenses', 'approved_by')) {
+                $table->foreignId('approved_by')->nullable()->constrained('users')->nullOnDelete();
+            }
+            if (!Schema::hasColumn('expenses', 'approved_at')) {
+                $table->timestamp('approved_at')->nullable();
+            }
         });
     }
 
@@ -24,7 +30,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('expenses', function (Blueprint $table) {
-            //
+            $table->dropForeign(['approved_by']);
+            $table->dropColumn(['status', 'approved_by', 'approved_at']);
         });
     }
 };

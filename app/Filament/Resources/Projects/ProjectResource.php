@@ -6,7 +6,6 @@ use App\Filament\Resources\Projects\Pages\CreateProject;
 use App\Filament\Resources\Projects\Pages\EditProject;
 use App\Filament\Resources\Projects\Pages\ListProjects;
 use App\Filament\Resources\Projects\Pages\ViewProject;
-use App\Filament\Resources\Projects\RelationManagers;
 use App\Filament\Resources\Projects\Schemas\ProjectForm;
 use App\Filament\Resources\Projects\Schemas\ProjectInfolist;
 use App\Filament\Resources\Projects\Tables\ProjectsTable;
@@ -16,6 +15,11 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+
+use App\Filament\Resources\Projects\RelationManagers\TasksRelationManager;
+use App\Filament\Resources\Projects\RelationManagers\ExpensesRelationManager;
+use App\Filament\Resources\Projects\RelationManagers\PaymentSchedulesRelationManager;
+use App\Filament\Resources\Projects\RelationManagers\DocumentsRelationManager;
 
 class ProjectResource extends Resource
 {
@@ -46,8 +50,10 @@ class ProjectResource extends Resource
     public static function getRelations(): array
     {
         return [
-            // RelationManagers\ExpensesRelationManager::class,
-            // RelationManagers\PaymentSchedulesRelationManager::class,
+            TasksRelationManager::class,
+            DocumentsRelationManager::class,
+            ExpensesRelationManager::class,
+            PaymentSchedulesRelationManager::class,
         ];
     }
 
