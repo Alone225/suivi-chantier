@@ -33,6 +33,14 @@ class PaymentSchedulesTable
                     ->label('Montant')
                     ->money('XOF')
                     ->sortable(),
+                TextColumn::make('paid_amount')
+                    ->label('Payé')
+                    ->money('XOF')
+                    ->color('success'),
+                TextColumn::make('balance')
+                    ->label('Solde')
+                    ->money('XOF')
+                    ->color(fn ($record) => $record->balance > 0 ? 'warning' : 'success'),
                 BadgeColumn::make('status')
                     ->label('Statut')
                     ->colors([

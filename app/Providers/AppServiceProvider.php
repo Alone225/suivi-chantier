@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\ClientPayment;
+use App\Observers\ClientPaymentObserver;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +21,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        ClientPayment::observe(ClientPaymentObserver::class);
     }
 }

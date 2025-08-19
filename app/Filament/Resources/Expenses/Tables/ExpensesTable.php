@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Expenses\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\BulkAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
@@ -14,6 +15,7 @@ use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use App\Enums\ExpenseStatus;
 use App\Models\Expense;
+use Illuminate\Database\Eloquent\Collection;
 
 class ExpensesTable
 {
@@ -80,7 +82,11 @@ class ExpensesTable
                 Action::make('approve')
                     ->label('Approuver')
                     ->action(function (Expense $record) {
-                        $record->update(['status' => ExpenseStatus::Approuve]);
+                        $record->update([
+                            'status' => ExpenseStatus::Approuve,
+                            // 'approved_by' => auth()->id(),
+                            // 'approved_at' => now(),
+                        ]);
                         Notification::make()->title('Dépense approuvée')->success()->send();
                     })
                     ->color('success')
@@ -97,8 +103,24 @@ class ExpensesTable
                 ViewAction::make(),
                 EditAction::make(),
             ])
-            ->toolbarActions([
+            ->bulkActions([
                 BulkActionGroup::make([
+                    BulkAction::make('approve')
+                        ->label('Approuver la sélection')
+                        ->action(function (Collection $records) {
+                            $records->each->update([
+                                'status' => ExpenseStatus::Approuve,
+                                // 'approved_by' => auth()->id(),
+                                // 'approved_at' => now(),
+                            ]);
+                        })
+                        ->color('success')
+                        ->icon('heroicon-o-check'),
+                    BulkAction::make('reject')
+                        ->label('Rejeter la sélection')
+                        ->action(fn (Collection $records) => $records->each->update(['status' => ExpenseStatus::Rejete]))
+                        ->color('danger')
+                        ->icon('heroicon-o-x-mark'),
                     DeleteBulkAction::make(),
                 ]),
             ]);

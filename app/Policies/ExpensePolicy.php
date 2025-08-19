@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\ExpenseStatus;
 use App\Models\User;
 use App\Models\Expense;
 use Illuminate\Auth\Access\HandlesAuthorization;
@@ -39,6 +40,9 @@ class ExpensePolicy
      */
     public function update(User $user, Expense $expense): bool
     {
+        if (in_array($expense->status, [ExpenseStatus::Approuve, ExpenseStatus::Rejete])) {
+            return false;
+        }
         return $user->can('update_expenses::expense');
     }
 

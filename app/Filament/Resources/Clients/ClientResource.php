@@ -16,6 +16,9 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 
+use App\Filament\Resources\Clients\RelationManagers\ClientPaymentsRelationManager;
+use App\Filament\Resources\Clients\RelationManagers\PaymentSchedulesRelationManager;
+
 class ClientResource extends Resource
 {
     protected static ?string $model = Client::class;
@@ -46,7 +49,8 @@ class ClientResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            PaymentSchedulesRelationManager::class,
+            ClientPaymentsRelationManager::class,
         ];
     }
 

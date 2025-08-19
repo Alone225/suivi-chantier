@@ -9,7 +9,7 @@ use Filament\Widgets\TableWidget as BaseWidget;
 
 class UpcomingPayments extends BaseWidget
 {
-    protected static ?string $heading = 'Répartition des dépenses';
+    protected static ?string $heading = 'Paiements à venir et en retard';
     protected static ?int $sort = 4;
     protected int | string | array $columnSpan = 'full';
 

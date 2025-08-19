@@ -22,7 +22,7 @@ class BudgetBurnChart extends ChartWidget
         return [
             'datasets' => [
                 [
-                    'label'           => 'Montant (€)',
+                    'label'           => 'Montant (FCFA)',
                     'data'            => [$budget, $spent, $rest],
                     'backgroundColor' => ['#3b82f6', '#ef4444', '#22c55e'], // blue, red, green
                     'borderWidth'     => 0,

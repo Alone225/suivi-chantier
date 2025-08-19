@@ -29,4 +29,9 @@ class Client extends Model
     {
         return $this->hasMany(PaymentSchedule::class);
     }
+
+    public function clientPayments()
+    {
+        return $this->hasManyThrough(ClientPayment::class, PaymentSchedule::class);
+    }
 }

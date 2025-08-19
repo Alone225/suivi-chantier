@@ -42,7 +42,8 @@ class ExpenseForm
                 FileUpload::make('invoice_file')
                     ->label('Facture (Fichier)')
                     ->disk('public')
-                    ->directory('invoices'),
+                    ->directory('invoices')
+                    ->required(),
                 Textarea::make('description')
                     ->label('Description'),
             ]);
