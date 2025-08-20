@@ -2,15 +2,17 @@
 
 namespace App\Filament\Resources\Projects\Tables;
 
+use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
-use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\BadgeColumn;
-use Filament\Tables\Table;
 use Filament\Tables\Columns\SpatieMediaLibraryImageColumn;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ProjectsTable
 {
@@ -74,6 +76,33 @@ class ProjectsTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
+                    BulkAction::make('export')
+                        ->label('Export to CSV')
+                        ->icon('heroicon-o-document-arrow-down')
+                        ->action(function ($records) {
+                            return new StreamedResponse(function () use ($records) {
+                                $handle = fopen('php://output', 'w');
+
+                                fputcsv($handle, ['ID', 'Name', 'Address', 'Start Date', 'End Date', 'Budget', 'Status']);
+
+                                $records->each(function ($project) use ($handle) {
+                                    fputcsv($handle, [
+                                        $project->id,
+                                        $project->name,
+                                        $project->address,
+                                        $project->start_date,
+                                        $project->end_date,
+                                        $project->budget,
+                                        $project->status,
+                                    ]);
+                                });
+
+                                fclose($handle);
+                            }, 200, [
+                                'Content-Type' => 'text/csv',
+                                'Content-Disposition' => 'attachment; filename="projects.csv"',
+                            ]);
+                        }),
                     DeleteBulkAction::make(),
                 ]),
             ]);

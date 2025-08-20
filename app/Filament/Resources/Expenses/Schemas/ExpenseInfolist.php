@@ -35,7 +35,7 @@ class ExpenseInfolist
 
                         TextEntry::make('amount')
                             ->label('Montant')
-                            ->money('eur'),
+                            ->money('XOF'),
 
                         TextEntry::make('date')
                             ->label('Date')

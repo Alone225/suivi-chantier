@@ -12,6 +12,8 @@ class Task extends Model
 {
     use HasFactory, LogsActivity;
 
+    protected $guard_name = 'web';
+
     protected $fillable = [
         'project_id',
         'user_id',
@@ -25,6 +27,11 @@ class Task extends Model
         'status' => TaskStatus::class,
         'due_date' => 'date',
     ];
+
+    protected static function booted()
+    {
+        static::addGlobalScope(new \App\Models\Scopes\ProjectScope);
+    }
 
     public function getActivitylogOptions(): LogOptions
     {
@@ -42,5 +49,10 @@ class Task extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function users()
+    {
+        return $this->project->users();   // delegate through Project
     }
 }

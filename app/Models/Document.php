@@ -14,6 +14,8 @@ class Document extends Model implements HasMedia
 {
     use HasFactory, InteractsWithMedia, LogsActivity;
 
+    protected $guard_name = 'web';
+
     protected $fillable = [
         'project_id',
         'user_id',
@@ -24,6 +26,11 @@ class Document extends Model implements HasMedia
     protected $casts = [
         'category' => DocumentCategory::class,
     ];
+
+    protected static function booted()
+    {
+        static::addGlobalScope(new \App\Models\Scopes\ProjectScope);
+    }
 
     public function getActivitylogOptions(): LogOptions
     {
@@ -41,5 +48,10 @@ class Document extends Model implements HasMedia
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function users()
+    {
+        return $this->project->users();   // delegate through Project
     }
 }

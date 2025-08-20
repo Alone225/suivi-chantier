@@ -13,6 +13,8 @@ class Project extends Model implements HasMedia
 {
     use HasFactory, InteractsWithMedia, LogsActivity;
 
+    protected $guard_name = 'web';
+
     protected $fillable = [
         'name',
         'address',
@@ -21,6 +23,24 @@ class Project extends Model implements HasMedia
         'budget',
         'status',
     ];
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'start_date' => 'date',
+            'end_date' => 'date',
+        ];
+    }
+
+    protected static function booted()
+    {
+        static::addGlobalScope(new \App\Models\Scopes\OnlyProjectScope);
+    }
 
     public function getActivitylogOptions(): LogOptions
     {
@@ -60,13 +80,18 @@ class Project extends Model implements HasMedia
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('site_photos')
-             ->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp'])
-             ->withResponsiveImages()   // optional
-             ->registerMediaConversions(function () {
-                 $this->addMediaConversion('thumb')
-                      ->width(150)
-                      ->height(150)
-                      ->nonQueued();
-             });
+            ->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp'])
+            ->withResponsiveImages()   // optional
+            ->registerMediaConversions(function () {
+                $this->addMediaConversion('thumb')
+                    ->width(150)
+                    ->height(150)
+                    ->nonQueued();
+            });
+    }
+
+    public function users()
+    {
+        return $this->belongsToMany(User::class);
     }
 }

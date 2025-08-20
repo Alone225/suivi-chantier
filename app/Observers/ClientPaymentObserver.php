@@ -25,4 +25,16 @@ class ClientPaymentObserver
             $clientPayment->paymentSchedule->updateStatus();
         }
     }
+
+    public function created(ClientPayment $payment)
+    {
+        $payment->paymentSchedule->project->users
+            ->each(fn($user) => $user->notify(
+                new \App\Notifications\InAppNotification(
+                    'Paiement enregistré',
+                    "{$payment->amount} € reçu le " . \Illuminate\Support\Carbon::parse($payment->paid_date)->format('d/m'),
+                    route('filament.admin.resources.payment-schedules.view', $payment->paymentSchedule)
+                )
+            ));
+    }
 }

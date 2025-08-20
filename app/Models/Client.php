@@ -10,6 +10,8 @@ use Spatie\Activitylog\LogOptions;
 class Client extends Model
 {
     use HasFactory, LogsActivity;
+    
+    protected $guard_name = 'web';
 
     protected $fillable = ['project_id', 'name', 'email', 'phone'];
 
@@ -19,6 +21,11 @@ class Client extends Model
             ->logOnly(['name', 'email', 'phone'])
             ->logOnlyDirty()
             ->dontSubmitEmptyLogs();
+    }
+
+    protected static function booted()
+    {
+        static::addGlobalScope(new \App\Models\Scopes\ProjectScope);
     }
 
     public function project()
@@ -33,5 +40,10 @@ class Client extends Model
     public function clientPayments()
     {
         return $this->hasManyThrough(ClientPayment::class, PaymentSchedule::class);
+    }
+
+    public function users()
+    {
+        return $this->project->users();   // delegate through Project
     }
 }

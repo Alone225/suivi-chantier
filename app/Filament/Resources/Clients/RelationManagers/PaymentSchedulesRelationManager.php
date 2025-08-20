@@ -38,9 +38,10 @@ class PaymentSchedulesRelationManager extends RelationManager
                     ->label('Solde')
                     ->money('XOF')
                     ->color(fn ($record) => $record->balance > 0 ? 'warning' : 'success'),
-                BadgeColumn::make('status')
+                TextColumn::make('status')
                     ->label('Statut')
-                    ->formatStateUsing(fn (PaymentScheduleStatus $state) => $state->getLabel())
+                    ->badge()
+                    ->formatStateUsing(fn (PaymentScheduleStatus $state) => $state->label())
                     ->color(fn (PaymentScheduleStatus $state) => $state->getColor())
                     ->sortable(),
             ])

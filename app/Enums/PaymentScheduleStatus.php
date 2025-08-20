@@ -9,7 +9,7 @@ enum PaymentScheduleStatus: string
     case PAID = 'Paid';
     case OVERDUE = 'Overdue';
 
-    public function getLabel(): string
+    public function label(): string
     {
         return match ($this) {
             self::PENDING => 'À venir',

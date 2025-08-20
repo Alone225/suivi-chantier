@@ -11,6 +11,8 @@ class Expense extends Model
 {
     use HasFactory, LogsActivity;
 
+    protected $guard_name = 'web';
+
     protected $fillable = [
         'project_id',
         'type',
@@ -23,6 +25,11 @@ class Expense extends Model
         'approved_by',
         'approved_at',
     ];
+
+    protected static function booted()
+    {
+        static::addGlobalScope(new \App\Models\Scopes\ProjectScope);
+    }
 
     public function getActivitylogOptions(): LogOptions
     {
@@ -43,4 +50,9 @@ class Expense extends Model
     protected $casts = [
         'status' => \App\Enums\ExpenseStatus::class,
     ];
+
+    public function users()
+    {
+        return $this->project->users();   // delegate through Project
+    }
 }

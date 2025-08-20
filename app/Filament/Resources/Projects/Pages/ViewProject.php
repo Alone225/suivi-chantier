@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Projects\Pages;
 
 use App\Enums\ExpenseStatus;
+use Filament\Actions\Action;
 use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Components\Tabs\Tab;
@@ -30,6 +31,12 @@ class ViewProject extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('downloadPdf')
+                ->label('Télécharger le Rapport')
+                ->color('success')
+                ->icon('heroicon-o-document-arrow-down')
+                ->url(route('project.report.pdf', ['project' => $this->record]))
+                ->openUrlInNewTab(),
             EditAction::make(),
         ];
     }

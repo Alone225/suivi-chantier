@@ -31,26 +31,32 @@ class UserResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema
-        ->components([
-            // existing fields …
-            TextInput::make('name')->required(),
-            TextInput::make('email')
-                ->email()
-                ->required()
-                ->unique(ignoreRecord: true),
-            TextInput::make('password')
-                ->password()
-                ->dehydrateStateUsing(fn ($state) => filled($state) ? Hash::make($state) : null)
-                ->dehydrated(fn ($state) => filled($state))
-                ->required(fn ($livewire) => $livewire instanceof \Filament\Resources\Pages\CreateRecord),
+            ->components([
+                // existing fields …
+                TextInput::make('name')->required(),
+                TextInput::make('email')
+                    ->email()
+                    ->required()
+                    ->unique(ignoreRecord: true),
+                TextInput::make('password')
+                    ->password()
+                    ->dehydrateStateUsing(fn($state) => filled($state) ? Hash::make($state) : null)
+                    ->dehydrated(fn($state) => filled($state))
+                    ->required(fn($livewire) => $livewire instanceof \Filament\Resources\Pages\CreateRecord),
 
-            // role selector
-            Select::make('roles')
-                ->multiple()
-                ->relationship('roles', 'name')
-                ->preload()
-                ->searchable(),
-        ]);
+                Select::make('projects')
+                    ->label('Projets autorisés')
+                    ->multiple()
+                    ->relationship('projects', 'name')
+                    ->searchable()
+                    ->preload(),
+                // role selector
+                Select::make('roles')
+                    ->multiple()
+                    ->relationship('roles', 'name')
+                    ->preload()
+                    ->searchable(),
+            ]);
     }
 
     public static function table(Table $table): Table

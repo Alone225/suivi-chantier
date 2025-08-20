@@ -20,6 +20,9 @@ class TaskResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static ?string $navigationLabel = 'Tâches';
+    protected static ?string $modelLabel = 'Tâche';
+
     public static function form(Schema $schema): Schema
     {
         return TaskForm::configure($schema);

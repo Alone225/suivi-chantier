@@ -47,7 +47,7 @@ class PaymentSchedulesRelationManager extends RelationManager
                 ->required(),
             Select::make('status')
                 ->label('Statut')
-                ->options(collect(PaymentScheduleStatus::cases())->mapWithKeys(fn ($status) => [$status->value => $status->getLabel()]))
+                ->options(collect(PaymentScheduleStatus::cases())->mapWithKeys(fn ($status) => [$status->value => $status->label()]))
                 ->disabled()
                 ->dehydrated(false),
         ])->columns(2);
@@ -75,7 +75,7 @@ class PaymentSchedulesRelationManager extends RelationManager
                     ->color(fn ($record) => $record->balance > 0 ? 'warning' : 'success'),
                 BadgeColumn::make('status')
                     ->label('Statut')
-                    ->formatStateUsing(fn (PaymentScheduleStatus $state) => $state->getLabel())
+                    ->formatStateUsing(fn (PaymentScheduleStatus $state) => $state->label())
                     ->color(fn (PaymentScheduleStatus $state) => $state->getColor())
                     ->sortable(),
             ])

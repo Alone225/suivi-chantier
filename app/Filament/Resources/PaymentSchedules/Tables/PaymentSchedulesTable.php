@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\PaymentSchedules\Tables;
 
+use App\Enums\PaymentScheduleStatus;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -41,13 +42,15 @@ class PaymentSchedulesTable
                     ->label('Solde')
                     ->money('XOF')
                     ->color(fn ($record) => $record->balance > 0 ? 'warning' : 'success'),
-                BadgeColumn::make('status')
+                TextColumn::make('status')
                     ->label('Statut')
+                    ->badge()
                     ->colors([
                         'warning' => 'Pending',
                         'success' => 'Paid',
                         'danger' => 'Overdue',
                     ])
+                    ->formatStateUsing(fn(PaymentScheduleStatus $state) => $state->label())
                     ->sortable(),
                 TextColumn::make('created_at')
                     ->label('Créé le')

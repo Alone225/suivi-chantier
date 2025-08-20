@@ -2,24 +2,25 @@
 
 namespace App\Filament\Resources\Projects;
 
-use App\Filament\Resources\Projects\Pages\CreateProject;
-use App\Filament\Resources\Projects\Pages\EditProject;
-use App\Filament\Resources\Projects\Pages\ListProjects;
-use App\Filament\Resources\Projects\Pages\ViewProject;
-use App\Filament\Resources\Projects\Schemas\ProjectForm;
-use App\Filament\Resources\Projects\Schemas\ProjectInfolist;
-use App\Filament\Resources\Projects\Tables\ProjectsTable;
-use App\Models\Project;
 use BackedEnum;
-use Filament\Resources\Resource;
-use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
+use App\Models\Project;
 use Filament\Tables\Table;
+use Filament\Schemas\Schema;
+use Filament\Resources\Resource;
+use Filament\Support\Icons\Heroicon;
+use App\Filament\Resources\Projects\Pages\EditProject;
+use App\Filament\Resources\Projects\Pages\ViewProject;
+use App\Filament\Resources\Projects\Pages\ListProjects;
+use App\Filament\Resources\Projects\Pages\CreateProject;
+use App\Filament\Resources\Projects\Schemas\ProjectForm;
+use App\Filament\Resources\Projects\Tables\ProjectsTable;
+use App\Filament\Resources\Projects\Schemas\ProjectInfolist;
 
 use App\Filament\Resources\Projects\RelationManagers\TasksRelationManager;
 use App\Filament\Resources\Projects\RelationManagers\ExpensesRelationManager;
-use App\Filament\Resources\Projects\RelationManagers\PaymentSchedulesRelationManager;
 use App\Filament\Resources\Projects\RelationManagers\DocumentsRelationManager;
+use App\Filament\Resources\Projects\RelationManagers\ClientPaymentsRelationManager;
+use App\Filament\Resources\Projects\RelationManagers\PaymentSchedulesRelationManager;
 
 class ProjectResource extends Resource
 {
@@ -50,10 +51,10 @@ class ProjectResource extends Resource
     public static function getRelations(): array
     {
         return [
-            TasksRelationManager::class,
             DocumentsRelationManager::class,
             ExpensesRelationManager::class,
             PaymentSchedulesRelationManager::class,
+            //ClientPaymentsRelationManager::class,
         ];
     }
 

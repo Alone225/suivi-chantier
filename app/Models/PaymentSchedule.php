@@ -12,6 +12,13 @@ class PaymentSchedule extends Model
 {
     use HasFactory, LogsActivity;
 
+    protected $guard_name = 'web';
+
+    protected static function booted()
+    {
+        static::addGlobalScope(new \App\Models\Scopes\ProjectScope);
+    }
+
     protected $fillable = ['project_id', 'client_id', 'due_date', 'amount', 'status'];
 
     protected $casts = [
@@ -70,5 +77,10 @@ class PaymentSchedule extends Model
         if ($newStatus !== $this->status) {
             $this->update(['status' => $newStatus]);
         }
+    }
+
+    public function users()
+    {
+        return $this->project->users();   // delegate through Project
     }
 }

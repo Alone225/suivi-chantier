@@ -2,9 +2,11 @@
 
 namespace App\Providers;
 
+use App\Models\Expense;
 use App\Models\ClientPayment;
-use App\Observers\ClientPaymentObserver;
+use App\Observers\ExpenseObserver;
 use Illuminate\Support\ServiceProvider;
+use App\Observers\ClientPaymentObserver;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,6 +23,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        ClientPayment::observe(ClientPaymentObserver::class);
+        Expense::observe(ExpenseObserver::class);
         ClientPayment::observe(ClientPaymentObserver::class);
     }
 }
